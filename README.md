@@ -86,7 +86,7 @@ minimax_api_key=your_minimax_key
 | Key | Where to get it |
 |---|---|
 | `gemini_api_key` | [Google AI Studio](https://aistudio.google.com/app/apikey) — free tier available |
-| `OpenRouter_API_KEY` | [OpenRouter.ai](https://openrouter.ai/keys) — `mistral-small-creative` is a paid model |
+| `OpenRouter_API_KEY` | [OpenRouter.ai](https://openrouter.ai/keys) — `mistral-small-creative`  |
 | `minimax_api_key` | [MiniMax Platform](https://www.minimaxi.com/) |
 
 ---
@@ -148,24 +148,6 @@ All key settings are at the top of `host-agent.py`:
 | `DEBATE_TOPIC` | `"Earth is flat"` | The motion being debated |
 | `TOTAL_ROUNDS` | `10` | Number of full exchanges |
 | `REPORT_FILE` | `debate_report_{timestamp}.md` | Output file name |
-
----
-
-## ⚠️ API Limits & Notes
-
-### Gemini 2.5 Flash (Agent 1)
-- **Free tier**: 5 requests/min, 20 requests/day
-- The agent has **automatic retry logic** — it reads the `retry_delay` from the 429 error and waits the exact number of seconds before retrying (up to 3 attempts)
-- To increase limits, add billing to your Google AI Studio account or switch to `gemini-2.0-flash` (15 RPM free)
-
-### MiniMax Host
-- Uses the native REST endpoint `/v1/text/chatcompletion_v2` directly (not the OpenAI-compatible wrapper)
-- Tries both China (`api.minimax.chat`) and International (`api.minimaxi.chat`) endpoints automatically
-- If MiniMax is unavailable, **automatically falls back** to OpenRouter (`mistral-small-creative`)
-
-### OpenRouter (Agent 2 + fallback)
-- `mistral-small-creative` is a paid model — cost is very low per debate
-- Free fallback models (`deepseek-r1`, `mistral-small-3.1-24b:free`) are tried if needed
 
 ---
 
